@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "id": "squealz",
+  "kind": "effect",
+  "style": "distortion",
+  "family": "Drive",
+  "tags": ["fuzz", "gate", "self-oscillation", "feedback", "pedal-style", "circuit-bent"],
+  "clap": [
+    "audio-effect",
+    "distortion",
+    "stereo"
+  ],
+  "vst3": "Fx|Distortion"
+}

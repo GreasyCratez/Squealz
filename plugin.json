@@ -1,0 +1,28 @@
+{
+  "name": "Squealz",
+  "manufacturer": "GreasyCratez",
+  "version": "0.1.0",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "Sqlz",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "shortName": "SQUEALZ",
+  "knobs": [
+    { "parameter": 1, "label": "Gate" },
+    { "parameter": 2, "label": "Comp" },
+    { "parameter": 3, "label": "Drive" }
+  ],
+  "shiftKnobs": [
+    { "parameter": 4, "label": "Stab" },
+    { "parameter": 7, "label": "Subs" },
+    { "parameter": 9, "label": "Mix" }
+  ],
+  "file32": "VST/squealz-arm32.so",
+  "file64": "VST/squealz-arm64.so",
+  "description": "A gated, sputtering germanium fuzz that squeals and oscillates on its own, in the style of the Fuzz Factory pedal: Vol, Gate, Comp, Drive and Stab set the bias of two transistors and fight each other. Lower Stab and it whistles, growls or motorboats with no input; Gate chokes it. Plus Subs voicing, Tone, Mix and a circuit-bent BENT page.",
+  "author": "GreasyCratez",
+  "url": "",
+  "license": "MIT"
+}
