@@ -6,7 +6,7 @@ all; turn up **Gate** and it chokes; push **Comp** all the way and the tone pinc
 the pedal. Modelled on the **Fuzz Factory** pedal (a GreasyCratez recreation: our own code, no brand, logo or text of
 the original anywhere in the plugin). Plus a 9-way Subs voicing, a Tone control, Mix, and a circuit-bent BENT page.
 
-- uid `Sqlz`, version 0.1.0, effect (stereo in / stereo out), BENT rev GC-49 (mauve board, a squealing piglet in the copper).
+- uid `Sqlz`, version 0.1.1, effect (stereo in / stereo out), BENT rev GC-49 (mauve board, a squealing piglet in the copper).
 - Needs MPC OS 3.10.1 or later, with External plugins enabled on the MPC (Preferences > Enhancements (Beta) > Enable
   Enhancements and External Plugin Support).
 - Also runs on the **MPC Sample** as Knob FX (firmware v1.4.0 or later; MIDI Config > Dev Enhancements (Beta), then
@@ -126,6 +126,8 @@ inline, and our own sunrise: a record-pressing plant built of crates, the sun a 
 
 ## Status
 
+0.1.1 (2026-12-10): skin only: the status LEDs glow when on and stay dark when off, so a footswitch's state reads at a glance (`tools/led_glow.py`). Built and tested offline 2026-12-10 (validator 0 errors / 0 warnings, host_sim PASS, Q-Links unchanged), released on GitHub 2026-12-10; not installed on an MPC, not seen there yet.
+
 0.1.0 built and tested offline 2026-12-09 (python tools/build_all.py: DSP tests, native + arm32 + arm64, validator,
 host_sim PASS with one intended warning, validator 0 warnings). Level match: Init pluck +0.0 dB, pad -0.9 dB; programs
 -4.1 .. +3.1 dB; peaks at most 0.91 (soft limiter above -2 dBFS, ceiling 0.92). Desktop editor snapshot ok.
@@ -147,4 +149,6 @@ tools/fonts).
 
 ## Changes
 
+* **0.1.1** (2026-12-10): The status LED now glows when the pedal is on and stays dark when it is off, so the
+  footswitch's state reads at a glance on the MPC screen. Skin only: sound, parameters and Q-Links unchanged.
 * **0.1.0** (2026-12-09): First release: pedal face, nine Subs voicings, Tone, Mix, BENT page, 16 programs.

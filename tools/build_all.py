@@ -39,6 +39,10 @@ def main():
     step("skin: pedal face, outboard column, BENT board",
          [sys.executable, os.path.join(HERE, "make_skin.py"), os.path.join(PROJ, "build", "params.json"),
           os.path.join(PROJ, "skins"), "--preview", os.path.join(PROJ, "docs", "skin-preview")])
+    step("LED glow: status LEDs read at a glance (led_glow.py)",
+         [sys.executable, os.path.join(HERE, "led_glow.py"), os.path.join(PROJ, "skins"),
+          "--preview", os.path.join(PROJ, "docs", "skin-preview"),
+          "--stamp", os.path.join(PROJ, "build", "led_glow.stamp")])
     step("native + arm32 + arm64, validate", build)
     ext = ".dll" if os.name == "nt" else (".dylib" if sys.platform == "darwin" else ".so")
     host = os.path.join(SDK, ".sdk-tools", "host_sim" + (".exe" if os.name == "nt" else ""))
