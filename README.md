@@ -126,12 +126,12 @@ inline, and our own sunrise: a record-pressing plant built of crates, the sun a 
 
 ## Status
 
-0.1.1 (2026-12-10): skin only: the status LEDs glow when on and stay dark when off, so a footswitch's state reads at a glance (`tools/led_glow.py`). Built and tested offline 2026-12-10 (validator 0 errors / 0 warnings, host_sim PASS, Q-Links unchanged), released on GitHub 2026-12-10; not installed on an MPC, not seen there yet.
+0.1.1 (2026-12-10): skin only: the status LEDs glow when on and stay dark when off, so a footswitch's state reads at a glance (`tools/led_glow.py`). Built and tested offline 2026-12-10 (validator 0 errors / 0 warnings, host_sim PASS, Q-Links unchanged), released on GitHub 2026-12-10; tested on the MPC Key 61 (MPC OS 3.10.1.12) on 2026-12-10.
 
 0.1.0 built and tested offline 2026-12-09 (python tools/build_all.py: DSP tests, native + arm32 + arm64, validator,
 host_sim PASS with one intended warning, validator 0 warnings). Level match: Init pluck +0.0 dB, pad -0.9 dB; programs
 -4.1 .. +3.1 dB; peaks at most 0.91 (soft limiter above -2 dBFS, ceiling 0.92). Desktop editor snapshot ok.
-Installed on the MPC Key 61 2026-12-09; not heard or seen there yet.
+Installed on the MPC Key 61 2026-12-09.
 
 ## Contact
 
