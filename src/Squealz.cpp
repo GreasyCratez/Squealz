@@ -13,6 +13,7 @@
 // flag and the engine is reset at the start of the next block, on the audio thread.
 
 #include "mpc_plugin.h"
+#include "gc_preset_report.h"   // the MPC's knobs follow a preset pick
 #include "squealz_engine.h"
 #include "squealz_map.h"
 #include "squealz_params.h"
@@ -124,7 +125,7 @@ private:
         i.name = "Squealz";
         i.vendor = "GreasyCratez";
         i.uniqueId = MPC_FOURCC('S', 'q', 'l', 'z');   // == "uid" in plugin.json
-        i.version = 1000;
+        i.version = 1020;
         i.isInstrument = false;
         i.numInputs = 2;
         i.numOutputs = 2;
@@ -150,4 +151,4 @@ private:
     std::atomic<bool> resetPending_{ true };
 };
 
-MPC_PLUGIN_ENTRY(Squealz)
+GC_PLUGIN_ENTRY(Squealz)
