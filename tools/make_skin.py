@@ -5,8 +5,8 @@ The PEDAL page is drawn after the real pedal's face (reference photo in briefs/S
 satin-teal die-cast box, five glossy black scalloped knobs in a 2-1-2 layout with a white line pointer, yellow-on-red
 comic labels, a red LED, an arched red-and-yellow inline name, a sunrise picture over a chrome footswitch on a hex nut.
 No maker name, logo, product name or copied artwork: the name is our own drawn SQUEALZ, the mark between the top knobs
-is the crate with "GC", and the picture is a record-pressing plant at sunrise (the sun is a record, the building is
-stacked milk crates, the chimneys are crate stacks puffing pink clouds, the signature is our "gc" script).
+is our Greasy.wtf logo, and the picture is a record-pressing plant at sunrise (the sun is a record, the building is
+stacked milk crates, the chimneys are crate stacks puffing pink clouds, the signature is the Greasy.wtf logo, small).
 
 Everything solid is rendered (height maps, one top-left light, supersampled, contact shadows). The knob bodies are
 baked into the page background; the film strips hold only the white pointer.
@@ -39,7 +39,6 @@ FONT_NAME = "Titillium Web"
 FONT_COMIC = os.path.join(HERE, "fonts", "Bangers-Regular.ttf")                 # OFL (Bangers): the comic labels
 FONT_LABEL = os.path.join(HERE, "fonts", "BarlowSemiCondensed-Medium.ttf")      # OFL (Barlow)
 FONT_SEMI = os.path.join(HERE, "fonts", "BarlowSemiCondensed-SemiBold.ttf")     # OFL (Barlow): the arched name
-FONT_SCRIPT = os.path.join(HERE, "fonts", "SedgwickAve-Regular.ttf")            # OFL (Sedgwick Ave): the "gc" script
 
 # ------------------------------------------------------------------------------------------------------------------
 # Parameters: a mirror of src/squealz_params.h (checked against build/params.json)
@@ -607,6 +606,38 @@ class Ink(Print):
         return total / PS
 
 
+_GREASY = None
+
+
+def greasy_alpha(w=None, h=None):
+    """The Greasy.wtf logo (dripping Greasy script and the .wtf crate) as an L mask, w pixels wide or h tall. It comes
+    from greasy_wtf.png beside this file, so the panel shows through the crate's lattice."""
+    global _GREASY
+    if _GREASY is None:
+        _GREASY = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "greasy_wtf.png")).convert("L")
+    if h is None:
+        h = w * _GREASY.height / _GREASY.width
+    h = max(1, int(round(h)))
+    w = max(1, int(round(_GREASY.width * h / _GREASY.height)))
+    return _GREASY.resize((w, h), Image.LANCZOS)
+
+
+def greasy_print(p, xy, h, fill, edge=None, sw=1.0, shadow=False, anchor="mm"):
+    """Our Greasy.wtf logo printed on an Ink, h px tall, with the comic lettering's outline (edge, sw px) and shadow."""
+    m = greasy_alpha(h=h * PS)
+    x0 = xy[0] - {"l": 0, "m": m.width / PS / 2, "r": m.width / PS}[anchor[0]]
+    y0 = xy[1] - {"t": 0, "m": m.height / PS / 2, "b": m.height / PS}[anchor[1]]
+    if edge is not None:
+        r = max(1, int(round(sw * PS)))
+        big = Image.new("L", (m.width + 2 * r, m.height + 2 * r), 0)
+        big.paste(m, (r, r))
+        big = big.filter(ImageFilter.MaxFilter(2 * r + 1))
+        if shadow:
+            p.paste_mask(big.point(lambda v: v * 110 // 255), (x0 - r / PS + 1.2, y0 - r / PS + 1.6), (20, 40, 40))
+        p.paste_mask(big, (x0 - r / PS, y0 - r / PS), edge)
+    p.paste_mask(m, (x0, y0), fill)
+
+
 def crate_icon(p, x, y, px=2.0, fill=PRINT):
     for j, row in enumerate(PIX_CRATE):
         for i, ch in enumerate(row):
@@ -806,10 +837,9 @@ def draw_art(box):
         puffs = [(cx - 3 + float(pr.uniform(-4, 4)), top - 9.0, 9.0), (cx + 6, top - 14.0, 8.0), (cx - 8, top - 17.0, 7.0), (cx + 1, top - 22.0, 6.5)]
         if not small:
             cloud_group(lay, puffs, (255, 196, 206), (240, 142, 176), (200, 84, 104), ow=1.6, arcs=False)
-    # the signature: our script "gc"
-    sig = Image.new("L", (80 * k, 40 * k), 0)
-    ImageDraw.Draw(sig).text((6 * k, 2 * k), "gc", font=font(FONT_SCRIPT, 19 * k), fill=255)
-    lay.paste(rgba(INK), (int(0.585 * FW * k), int(0.848 * FH * k)), sig)
+    # the signature: our Greasy.wtf logo, small, in the picture's ink
+    sig = greasy_alpha(h=15 * k)
+    lay.paste(rgba(INK), (int(0.560 * FW * k), int(0.846 * FH * k)), sig)
 
     # clip: the picture is a sticker with rounded lower corners, a margin of teal round it
     clip = Image.new("L", (w, h), 0)
@@ -1037,15 +1067,14 @@ def draw_page():
         p.comic((FX + 21, fy(0.452) + i * 15), ch_, 16, track=0, sw=1.3, shadow=False)
     for i, ch_ in enumerate("IN"):
         p.comic((FX + FW - 21, fy(0.452) + i * 15), ch_, 16, track=0, sw=1.3, shadow=False)
-    # our mark between the top knobs: the crate and "GC" in red block letters
+    # our mark between the top knobs: the Greasy.wtf logo in red, outlined like the comic letters
     mx, my = fx(0.5), fy(0.075)
-    p.comic((mx + 16, my), "GC", 40, fill=RED, edge=RED_DARK, track=2.0, sw=1.2, shadow=True)
-    crate_icon(p, mx - 44, my - 13, 2.4, RED)
+    greasy_print(p, (mx, my + 2), 29, RED, edge=RED_DARK, sw=0.9, shadow=True)
     # the outboard panel
     crate_icon(p, 412, 28, 2.0, YEL)
     p.comic((446, 40), "OURS", 30, track=3.0, anchor="lm")
     p.text((532, 41), "OUTBOARD", 17, PRINT_SOFT, track=2.0, anchor="lm")
-    p.comic((412, 600), "GreasyCratez", 20, track=1.2, anchor="lm", shadow=False)
+    greasy_print(p, (412, 600), 34, YEL, edge=RED_EDGE, sw=1.6, anchor="lm")
     card_print(p)
     im.alpha_composite(p.flat())
     # knob bodies and value windows (they never move)
