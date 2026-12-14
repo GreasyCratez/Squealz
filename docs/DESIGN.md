@@ -121,10 +121,10 @@ Pedal face drawn after the reference photo (`briefs/Squealz-ref/photo_front.jpg`
 | Enclosure | portrait die-cast box, 0.533 : 1, satin metallic teal, lighter at the top, rounded corners, light edge | same proportions (325 x 610 px), teal sampled from the photo, flake, soft clouding, bevelled edge; chrome jack nuts at 53 % height |
 | Knobs | five glossy black, about 12 soft scallops, white line pointer, 2-1-2 layout | same layout and positions (fractions of the box), scalloped dome with gloss highlight and contact shadow baked in; pointer only in the film strip (127 frames, 68 px) |
 | Labels | yellow comic lettering, red outline | Bangers (OFL) with a red stroke; VOL GATE COMP DRIVE STAB; a small dark value window under each |
-| Maker's mark | red block "ZVEX" between the top knobs | our red crate icon and "GC" |
+| Maker's mark | red block "ZVEX" between the top knobs | our red crate icon over GREASYCRATEZ |
 | LED | small red dome above the name | red dome in a bezel, a touch button bound to On (lit / dark) |
 | Name | arched, tall condensed letters, red with a yellow inline | SQUEALZ, same construction (Barlow Semi Condensed, squeezed, tilted along the arch) |
-| Artwork | orange rays, yellow sun, puffy clouds, grey power station, signature | rays from a record sun (black grooved rim, yellow label), clouds in the same colour balance, a plant of stacked milk crates with crate-stack chimneys puffing pink clouds, "gc" script signature |
+| Artwork | orange rays, yellow sun, puffy clouds, grey power station, signature | rays from a record sun (black grooved rim, yellow label), clouds in the same colour balance, a plant of stacked milk crates with crate-stack chimneys puffing pink clouds, a small GREASYCRATEZ signature |
 | Footswitch | round warm chrome over a hex nut, dark button | same, drawn lit |
 | Outboard (ours) | none | OURS panel in the same teal: column D (Input, Subs, Tone, Mix) and a printed settings card |
 

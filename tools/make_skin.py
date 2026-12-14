@@ -5,8 +5,8 @@ The PEDAL page is drawn after the real pedal's face (reference photo in briefs/S
 satin-teal die-cast box, five glossy black scalloped knobs in a 2-1-2 layout with a white line pointer, yellow-on-red
 comic labels, a red LED, an arched red-and-yellow inline name, a sunrise picture over a chrome footswitch on a hex nut.
 No maker name, logo, product name or copied artwork: the name is our own drawn SQUEALZ, the mark between the top knobs
-is the crate with "GC", and the picture is a record-pressing plant at sunrise (the sun is a record, the building is
-stacked milk crates, the chimneys are crate stacks puffing pink clouds, the signature is our "gc" script).
+is the crate over GREASYCRATEZ, and the picture is a record-pressing plant at sunrise (the sun is a record, the building
+is stacked milk crates, the chimneys are crate stacks puffing pink clouds, the signature is our name, small).
 
 Everything solid is rendered (height maps, one top-left light, supersampled, contact shadows). The knob bodies are
 baked into the page background; the film strips hold only the white pointer.
@@ -39,7 +39,6 @@ FONT_NAME = "Titillium Web"
 FONT_COMIC = os.path.join(HERE, "fonts", "Bangers-Regular.ttf")                 # OFL (Bangers): the comic labels
 FONT_LABEL = os.path.join(HERE, "fonts", "BarlowSemiCondensed-Medium.ttf")      # OFL (Barlow)
 FONT_SEMI = os.path.join(HERE, "fonts", "BarlowSemiCondensed-SemiBold.ttf")     # OFL (Barlow): the arched name
-FONT_SCRIPT = os.path.join(HERE, "fonts", "SedgwickAve-Regular.ttf")            # OFL (Sedgwick Ave): the "gc" script
 
 # ------------------------------------------------------------------------------------------------------------------
 # Parameters: a mirror of src/squealz_params.h (checked against build/params.json)
@@ -806,10 +805,10 @@ def draw_art(box):
         puffs = [(cx - 3 + float(pr.uniform(-4, 4)), top - 9.0, 9.0), (cx + 6, top - 14.0, 8.0), (cx - 8, top - 17.0, 7.0), (cx + 1, top - 22.0, 6.5)]
         if not small:
             cloud_group(lay, puffs, (255, 196, 206), (240, 142, 176), (200, 84, 104), ow=1.6, arcs=False)
-    # the signature: our script "gc"
-    sig = Image.new("L", (80 * k, 40 * k), 0)
-    ImageDraw.Draw(sig).text((6 * k, 2 * k), "gc", font=font(FONT_SCRIPT, 19 * k), fill=255)
-    lay.paste(rgba(INK), (int(0.585 * FW * k), int(0.848 * FH * k)), sig)
+    # the signature: our name, small, in the picture's ink
+    sig = Image.new("L", (120 * k, 40 * k), 0)
+    ImageDraw.Draw(sig).text((6 * k, 8 * k), "GREASYCRATEZ", font=font(FONT_SEMI, 8.5 * k), fill=255)
+    lay.paste(rgba(INK), (int(0.525 * FW * k), int(0.848 * FH * k)), sig)
 
     # clip: the picture is a sticker with rounded lower corners, a margin of teal round it
     clip = Image.new("L", (w, h), 0)
@@ -1037,15 +1036,16 @@ def draw_page():
         p.comic((FX + 21, fy(0.452) + i * 15), ch_, 16, track=0, sw=1.3, shadow=False)
     for i, ch_ in enumerate("IN"):
         p.comic((FX + FW - 21, fy(0.452) + i * 15), ch_, 16, track=0, sw=1.3, shadow=False)
-    # our mark between the top knobs: the crate and "GC" in red block letters
+    # our mark between the top knobs: the crate over GREASYCRATEZ in red block letters
     mx, my = fx(0.5), fy(0.075)
-    p.comic((mx + 16, my), "GC", 40, fill=RED, edge=RED_DARK, track=2.0, sw=1.2, shadow=True)
-    crate_icon(p, mx - 44, my - 13, 2.4, RED)
+    crate_icon(p, mx - 5.5 * 2.6, my - 24, 2.6, RED)
+    p.comic((mx, my + 18), "GREASYCRATEZ", 15, fill=RED, edge=RED_DARK, track=0.3, sw=1.0, shadow=True)
     # the outboard panel
     crate_icon(p, 412, 28, 2.0, YEL)
     p.comic((446, 40), "OURS", 30, track=3.0, anchor="lm")
     p.text((532, 41), "OUTBOARD", 17, PRINT_SOFT, track=2.0, anchor="lm")
-    p.comic((412, 600), "GreasyCratez", 20, track=1.2, anchor="lm", shadow=False)
+    crate_icon(p, 412, 590, 1.8, YEL)
+    p.comic((438, 600), "GREASYCRATEZ", 19, track=1.4, anchor="lm", shadow=False)
     card_print(p)
     im.alpha_composite(p.flat())
     # knob bodies and value windows (they never move)
