@@ -1,5 +1,7 @@
 # Squealz
 
+![Squealz](docs/screenshots/squealz.png)
+
 A gated, sputtering germanium fuzz for Akai MPC standalones that squeals and oscillates on its own. Five controls set
 the bias of two transistors and fight each other: lower **Stab** and it whistles, growls or drones with no input at
 all; turn up **Gate** and it chokes; push **Comp** all the way and the tone pinches and Drive stops working, just like
